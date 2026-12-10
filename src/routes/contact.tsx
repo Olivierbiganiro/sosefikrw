@@ -19,7 +19,7 @@ function Contact() {
         <div>
           <h2 className="text-2xl font-bold text-primary">Contact Information</h2>
           <dl className="mt-6 space-y-4">
-            {[["Company", "SOSEFIK LTD"], ["Location", "Address coming soon"], ["Telephone", "Phone coming soon"], ["Email", "Email coming soon"]].map(([k, v]) => (
+            {[["Company", "SOSEFIK LTD"], ["Location", "Kinyinya, Gasabo District, Kigali, Rwanda"], ["Telephone", "0788 352 622"], ["Email", "info@sosefik.rw"]].map(([k, v]) => (
               <div key={k}><dt className="text-sm font-semibold uppercase tracking-widest text-gold">{k}</dt><dd className="mt-1">{v}</dd></div>
             ))}
           </dl>

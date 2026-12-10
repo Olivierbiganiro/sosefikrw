@@ -10,6 +10,7 @@ export const navItems = [
   { to: "/products", label: "Products" },
   { to: "/sustainability", label: "Sustainability" },
   { to: "/partnerships", label: "Partnerships" },
+  { to: "/team", label: "Team" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
