@@ -112,6 +112,18 @@ function Index() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-5 py-20">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">Our Team</p>
+        <h2 className="mt-3 text-3xl font-bold text-primary md:text-4xl">Leadership</h2>
+        <div className="mt-8 flex max-w-md items-center gap-6 rounded-xl bg-card p-6 shadow-sm">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-primary font-display text-2xl font-bold text-gold">SC</div>
+          <div className="min-w-0">
+            <p className="text-xl font-bold text-primary">SEMAVENGE Cyprien</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-gold">Managing Director</p>
+            <Link to="/team" className="mt-2 inline-block text-sm font-medium text-primary underline">Meet the team</Link>
+          </div>
+        </div>
+      </section>
       <CtaBand
         title="Let's Build the Future of Agriculture Together."
         text="We welcome partnerships with investors, farmers, suppliers, distributors and institutions interested in developing sustainable agricultural and food-processing businesses."

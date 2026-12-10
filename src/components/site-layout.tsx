@@ -37,12 +37,12 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
         <Brand />
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0 md:flex">
           {navItems.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
+              className="rounded-md px-2 py-2 text-sm font-medium text-foreground/80 lg:px-3 transition-colors hover:text-primary"
               activeProps={{ className: "text-primary underline decoration-gold decoration-2 underline-offset-8" }}
               activeOptions={{ exact: true }}
             >
@@ -51,7 +51,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <button
-          className="rounded-md p-2 text-primary lg:hidden"
+          className="rounded-md p-2 text-primary md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((o) => !o)}
         >
@@ -59,7 +59,7 @@ export function SiteHeader() {
         </button>
       </div>
       {open && (
-        <nav className="border-t border-border px-5 py-3 lg:hidden">
+        <nav className="border-t border-border px-5 py-3 md:hidden">
           {navItems.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="block py-2 font-medium text-foreground">
               {n.label}
