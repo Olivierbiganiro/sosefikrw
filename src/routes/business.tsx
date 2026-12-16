@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Bullets, CtaBand, meta } from "@/components/site-layout";
 import meat from "@/assets/slaughterhouse-team.jpg.asset.json";
+import staffWhite from "@/assets/slaughterhouse-staff-white-uniforms.jpg.asset.json";
+import staffBlue from "@/assets/slaughterhouse-staff-blue-uniforms.jpg.asset.json";
 import livestock from "@/assets/livestock.jpg.asset.json";
 import hero from "@/assets/hero.jpg.asset.json";
 import soil from "@/assets/soil.jpg.asset.json";
@@ -34,6 +36,12 @@ function Business() {
               {s.lead && <p className="mt-5 font-semibold text-primary">{s.lead}</p>}
               {s.b.length > 0 && <Bullets items={s.b} />}
             </div>
+            {i === 0 && (
+              <div className="grid grid-cols-2 gap-5 md:col-span-2">
+                <img src={staffWhite.url} alt="Slaughterhouse staff in white uniforms" width={768} height={1024} loading="lazy" className="aspect-3/4 w-full rounded-xl object-cover shadow-lg" />
+                <img src={staffBlue.url} alt="Slaughterhouse staff in blue uniforms" width={768} height={1024} loading="lazy" className="aspect-3/4 w-full rounded-xl object-cover shadow-lg" />
+              </div>
+            )}
           </section>
         ))}
       </div>
