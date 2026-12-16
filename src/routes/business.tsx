@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Bullets, CtaBand, meta } from "@/components/site-layout";
+import { PhotoGallery, type GalleryPhoto } from "@/components/photo-gallery";
 import meat from "@/assets/slaughterhouse-team.jpg.asset.json";
 import staffWhite from "@/assets/slaughterhouse-staff-white-uniforms.jpg.asset.json";
 import staffBlue from "@/assets/slaughterhouse-staff-blue-uniforms.jpg.asset.json";
@@ -21,6 +22,24 @@ const sections = [
   { k: "E", t: "Maize Flour Processing", img: maize.url, p: ["Our future expansion includes the development of a maize flour processing facility.", "The objective is to add value to locally produced maize by transforming raw agricultural produce into processed food products for households, retailers, wholesalers and institutional buyers."], lead: "Planned areas of operation:", b: ["Maize sourcing.", "Grain cleaning and preparation.", "Milling and processing.", "Quality control.", "Packaging and distribution."] },
 ];
 
+const slaughterhousePhotos: GalleryPhoto[] = [
+  {
+    src: meat.url,
+    alt: "Slaughterhouse and meat processing team",
+    title: "Slaughterhouse & Meat Processing team",
+  },
+  {
+    src: staffWhite.url,
+    alt: "Slaughterhouse staff in white uniforms",
+    title: "Our staff in white uniforms",
+  },
+  {
+    src: staffBlue.url,
+    alt: "Slaughterhouse staff in blue uniforms",
+    title: "Our staff in blue uniforms",
+  },
+];
+
 function Business() {
   return (
     <>
@@ -28,7 +47,11 @@ function Business() {
       <div className="mx-auto max-w-7xl space-y-24 px-5 py-20">
         {sections.map((s, i) => (
           <section key={s.k} className="grid gap-10 md:grid-cols-2 md:items-center">
-            <img src={s.img} alt={i === 0 ? "Slaughterhouse & Meat Processing team" : s.t} width={1024} height={768} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className={`aspect-4/3 w-full rounded-xl object-cover shadow-lg ${i % 2 ? "md:order-2" : ""}`} />
+            {i === 0 ? (
+              <PhotoGallery photos={slaughterhousePhotos} />
+            ) : (
+              <img src={s.img} alt={s.t} width={1024} height={768} loading="lazy" className={`aspect-4/3 w-full rounded-xl object-cover shadow-lg ${i % 2 ? "md:order-2" : ""}`} />
+            )}
             <div>
               <p className="font-display text-5xl font-bold text-gold">{s.k}</p>
               <h2 className="mt-2 text-3xl font-bold text-primary">{s.t}</h2>
@@ -36,12 +59,6 @@ function Business() {
               {s.lead && <p className="mt-5 font-semibold text-primary">{s.lead}</p>}
               {s.b.length > 0 && <Bullets items={s.b} />}
             </div>
-            {i === 0 && (
-              <div className="grid grid-cols-2 gap-5 md:col-span-2">
-                <img src={staffWhite.url} alt="Slaughterhouse staff in white uniforms" width={768} height={1024} loading="lazy" className="aspect-3/4 w-full rounded-xl object-cover shadow-lg" />
-                <img src={staffBlue.url} alt="Slaughterhouse staff in blue uniforms" width={768} height={1024} loading="lazy" className="aspect-3/4 w-full rounded-xl object-cover shadow-lg" />
-              </div>
-            )}
           </section>
         ))}
       </div>
