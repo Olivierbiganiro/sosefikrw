@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Bullets, CtaBand, meta } from "@/components/site-layout";
-import meat from "@/assets/meat.jpg.asset.json";
+import meat from "@/assets/slaughterhouse-team.jpg.asset.json";
 import livestock from "@/assets/livestock.jpg.asset.json";
 import hero from "@/assets/hero.jpg.asset.json";
 import soil from "@/assets/soil.jpg.asset.json";
@@ -26,7 +26,7 @@ function Business() {
       <div className="mx-auto max-w-7xl space-y-24 px-5 py-20">
         {sections.map((s, i) => (
           <section key={s.k} className="grid gap-10 md:grid-cols-2 md:items-center">
-            <img src={s.img} alt={s.t} loading={i === 0 ? "eager" : "lazy"} className={`aspect-4/3 w-full rounded-xl object-cover shadow-lg ${i % 2 ? "md:order-2" : ""}`} />
+            <img src={s.img} alt={i === 0 ? "Slaughterhouse & Meat Processing team" : s.t} width={1024} height={768} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} className={`aspect-4/3 w-full rounded-xl object-cover shadow-lg ${i % 2 ? "md:order-2" : ""}`} />
             <div>
               <p className="font-display text-5xl font-bold text-gold">{s.k}</p>
               <h2 className="mt-2 text-3xl font-bold text-primary">{s.t}</h2>
